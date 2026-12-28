@@ -1,0 +1,306 @@
+\documentclass[GREVA,english,openany]{tfe-eseiaat}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.symbols,positioning,calc}
+
+\title{Study and Implementation of a Three-Dimensional Numerical Simulator Based on the Finite Element Method in Parallel Computing Environments}
+
+\thisdocument{Budget}
+\author{Marina-Liao Colom Escolá}
+\email{marina-liao.colom@estudiantat.upc.edu}
+\tutor{Rafel Amer Ramon}
+\date{Autumn, 2026}
+
+\begin{document}
+
+\chapter{Introduction}
+\label{intro}
+
+This document presents the estimated economic cost associated
+with the development of the Bachelor Final Thesis \textit{``Study
+and Implementation of a Three-Dimensional Numerical Simulator
+Based on the Finite Element Method in Parallel Computing
+Environments''}. The objective is to quantify the main direct
+and indirect cost contributions required to carry out the project.
+
+The budget reflects the resources actually employed, accounting
+for the engineering and monitoring hours dedicated to the project,
+the rental of the three-node \textit{Hetzner Cloud}
+\cite{hetzner-cloud} cluster (\texttt{mce-eseiaat},
+\texttt{worker1}, and \texttt{worker2}) used for parallel runs,
+and the amortised use and electricity consumption of the local
+workstation.
+
+The resulting estimation complements the \textit{Budget Summary}
+chapter of the technical report. The document is organised into
+a detailed cost breakdown (Chapter~\ref{chap2}) and the final
+budget summary (Chapter~\ref{chap3}).
+
+\chapter{Detailed breakdown of the budget}
+\label{chap2}
+
+In this chapter, the projected expenses for completing the thesis
+are examined in detail. To organise the assessment clearly, the
+analysis separates direct costs from indirect costs. The former
+encompass human resources and the software environment used
+throughout the study, while the latter---detailed in the
+following section---account for the computational infrastructure
+and its associated power consumption.
+
+\section{Direct costs}
+
+Direct costs represent those expenditures that can be attributed
+unambiguously to the technical execution, verification, and
+documentation of the thesis. In this project, they consist of
+the labour involved in developing and running the simulator, as
+well as the software stack supporting every stage of the
+workflow.
+
+\subsection{Personnel}
+
+Labour costs are split into two roles according to their technical
+demand. The main role covers active engineering tasks, including
+mathematical modelling, C/MPI and PETSc coding, Lua integration,
+meshing, validation, post-processing, and report writing. The
+second role covers the monitoring of unattended parallel jobs on
+the cluster to verify that they run smoothly and finish without
+errors.
+
+An allocation of 600~hours is estimated for active engineering
+work. The hourly rate is obtained from the Level~1 gross annual
+salary (28\,664.12~\euro/year, including base salary and fixed
+allowance) divided by the maximum annual working time of
+1\,792~hours established in the Spanish national collective
+bargaining agreement for engineering firms
+(\textit{Convenio colectivo de empresas de ingeniería y oficinas
+de estudios técnicos})~\cite{boe-convenio-ingenieria}:
+\begin{equation*}
+  r_{\text{engineering}} =
+  \frac{28\,664.12~\text{\euro}}{1\,792~\text{h}}
+  \approx 16.00~\frac{\text{\euro}}{\text{h}}.
+\end{equation*}
+
+For unattended cluster executions, 40~hours of monitoring effort
+are budgeted at 9.55~\euro/h, taking the 2026 Spanish statutory
+minimum wage (SMI) as a conservative
+baseline~\cite{sepe-smi-2026}. Table~\ref{tab:personnel} compiles
+the rates, time allocations, and resulting subtotals.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Estimated personnel effort, hourly rates, and labour cost.}
+  \label{tab:personnel}
+  \begin{tabular}{lccc}
+    \hline
+    Role & Hourly rate [\euro/h] & Hours [h] & Cost [\euro] \\
+    \hline
+    Junior engineer       & 16.00 & 600 & 9\,600.00 \\
+    Execution monitoring  &  9.55 &  40 &    382.00 \\
+    \hline
+    \textbf{TOTAL}        &       &     & \textbf{9\,982.00} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Summing both contributions yields the total personnel cost:
+\begin{align*}
+  C_{\text{engineering}} &= 600~\text{h} \cdot 16.00~\frac{\text{\euro}}{\text{h}} = 9\,600.00~\text{\euro}, \\
+  C_{\text{monitoring}}  &=  40~\text{h} \cdot  9.55~\frac{\text{\euro}}{\text{h}} =   382.00~\text{\euro}, \\
+  C_{\text{personnel}}   &= C_{\text{engineering}} + C_{\text{monitoring}} = 9\,982.00~\text{\euro}.
+\end{align*}
+
+\subsection{Software}
+
+No expenditure is assigned to software licences, as the entire
+computational toolchain used throughout the thesis is open source
+or freely available for academic use. The environment spans the
+operating system, compilation and MPI tools, the PETSc numerical
+framework, the Lua interpreter, the HDF5
+I/O library, Gmsh for mesh generation,
+ParaView for visualisation,
+FreeFEM for cross-validation, auxiliary
+partitioning and adaptation libraries
+(PT-Scotch, METIS, and
+Mmg/ParMmg), and LaTeX for typesetting the
+documents. The itemised list is presented in
+Table~\ref{tab:software}.
+
+Consequently, the total licensing cost is:
+\begin{equation*}
+  C_{\text{software}} = 0.00~\text{\euro}.
+\end{equation*}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of software tools and licensing costs.}
+  \label{tab:software}
+  \begin{tabular}{lc}
+    \hline
+    Software / Library & Cost [\euro] \\
+    \hline
+    Fedora Linux 44 (OS)             & 0.00 \\
+    GCC 16.2.1 / Make / CMake        & 0.00 \\
+    Open~MPI 5.0.9                   & 0.00 \\
+    PETSc 3.24.6                     & 0.00 \\
+    Lua 5.4.8                        & 0.00 \\
+    HDF5 1.14.6                      & 0.00 \\
+    Gmsh 4.15.2                      & 0.00 \\
+    ParaView 6.0.1                   & 0.00 \\
+    FreeFEM                          & 0.00 \\
+    PT-Scotch / METIS / Mmg / ParMmg & 0.00 \\
+    LaTeX toolchain                  & 0.00 \\
+    \hline
+    \textbf{TOTAL}                   & \textbf{0.00} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\newpage
+\section{Indirect costs}
+
+Indirect costs account for the supporting infrastructure and
+energy required to carry out the project rather than the direct
+labour or software licences. In this thesis, they comprise the
+rental of the remote cluster used for parallel executions, the
+amortised use of the personal workstation employed for development
+and documentation, and the electricity consumed by the local
+machine.
+
+\subsection{Development cluster (Hetzner Cloud)}
+
+All parallel runs reported in this work were executed on a
+three-node cluster hosted on \textit{Hetzner
+Cloud}~\cite{hetzner-cloud} running Fedora Linux~44. As detailed
+in the technical appendix, the head node (\texttt{mce-eseiaat})
+is a \texttt{CPX62} instance equipped with 16~vCPUs, 30~GiB of
+RAM, and 600~GB of storage, while the two compute nodes
+(\texttt{worker1} and \texttt{worker2}) are \texttt{CPX42}
+instances with 8~vCPUs, 15~GiB of RAM, and 150~GB of storage
+each, providing a combined total of 32~vCPUs and 60~GiB of RAM.
+
+Because the instances are billed on a recurring monthly basis
+(with power, cooling, and network maintenance already included
+in the provider's fee), a deployment period of one four-month
+term ($M = 4$~months) is considered for the development of the
+thesis. The monthly rates listed below correspond to the Helsinki
+datacentre and include the 21\,\% Spanish VAT (IVA).
+Table~\ref{tab:hetzner} summarises the breakdown.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Estimated cost of the Hetzner Cloud cluster for one
+  four-month term (21\,\% VAT included).}
+  \label{tab:hetzner}
+  \begin{tabular}{lcccc}
+    \hline
+    Instance & Qty. & Monthly rate [\euro/mo] & Duration [mo] & Cost [\euro] \\
+    \hline
+    \texttt{CPX62} (\texttt{mce-eseiaat}) & 1 & 134.30 & 4 &   537.20 \\
+    \texttt{CPX42} (\texttt{worker1/2})   & 2 &  71.98 & 4 &   575.84 \\
+    \hline
+    \textbf{TOTAL}                        &   &        &   & \textbf{1\,113.04} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The total cloud infrastructure expenditure for one four-month
+term (VAT included) is therefore:
+\begin{equation*}
+  C_{\text{cloud}} = 4 \cdot \left( 134.30 + 2 \cdot 71.98 \right) = 1\,113.04~\text{\euro}.
+\end{equation*}
+
+\subsection{Local workstation amortisation}
+
+Alongside the remote cluster, a personal workstation (equipped
+with an Intel Core~i5-11400 processor and an NVIDIA GeForce
+RTX~3060~Ti GPU) was used to write and debug source code, manage
+version control, generate figures, and typeset the report.
+
+Its economic contribution is estimated through linear amortisation
+based on a total acquisition price of $P_{\text{pc}} = 1\,100.00$~\euro,
+an expected useful life of $L = 8$~years, and an average annual
+usage of $U = 1\,800$~hours. Considering the $t_{\text{pc}} = 600$~hours
+of active engineering work performed on the machine, the amortised
+hardware cost is:
+\begin{equation*}
+  C_{\text{hardware}} = \frac{1\,100.00~\text{\euro}}{8 \cdot 1\,800~\text{h}} \cdot 600~\text{h} \approx 45.83~\text{\euro}.
+\end{equation*}
+
+\subsection{Energy consumption}
+
+Since the energy consumed by the remote Hetzner Cloud nodes is
+already included in their monthly rental fee, this subsection
+accounts exclusively for the electricity used by the local
+workstation (equipped with an Intel Core~i5-11400 processor, rated
+at a 65~W TDP~\cite{intel-i5-11400}, and an NVIDIA GeForce
+RTX~3060~Ti GPU, rated at 200~W total graphics
+power~\cite{nvidia-rtx3060ti}) during code development, version
+control, post-processing, and report writing. 
+
+Because heavy parallel simulations are offloaded to the cloud cluster, the
+workstation spends most of the time under light load (around
+100~W at the wall during coding and writing, roughly 70\,\% of
+the time) with occasional moderate-to-high load spikes (around
+260~W during 3D post-processing in ParaView or local meshing,
+roughly 30\,\% of the time). Taking a weighted average yields an
+effective power draw of:
+\begin{equation*}
+  p = 0.70 \cdot 0.10~\text{kW} + 0.30 \cdot 0.26~\text{kW} = 0.148~\text{kW} \approx 0.15~\text{kW}.
+\end{equation*}
+
+Across the $t = 600~\text{h}$ of active engineering work, the
+total electricity demand is:
+\begin{equation*}
+  E_{\text{total}} = p \cdot t = 0.15~\text{kW} \cdot 600~\text{h} = 90~\text{kWh}.
+\end{equation*}
+
+Applying a reference Spanish electricity tariff of
+$r_{\text{el}} = 0.20~\text{\euro/kWh}$~\cite{es-electricity-rate},
+the corresponding energy cost is:
+\begin{equation*}
+  C_{\text{energy}} = E_{\text{total}} \cdot r_{\text{el}} = 90~\text{kWh} \cdot 0.20~\frac{\text{\euro}}{\text{kWh}} = 18.00~\text{\euro}.
+\end{equation*}
+
+\chapter{Budget summary}
+\label{chap3}
+
+This chapter compiles the direct and indirect expenses estimated
+in Chapter~\ref{chap2} to present the total development budget of
+the thesis. All cost items---covering personnel, software licences,
+cloud infrastructure, local workstation amortisation, and
+electricity consumption---are brought together in
+Table~\ref{tab:budget-summary}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of the estimated total budget for the thesis.}
+  \label{tab:budget-summary}
+  \begin{tabular}{lc}
+    \hline
+    Budget item & Cost [\euro] \\
+    \hline
+    \textbf{Direct costs} & \\
+    \quad Personnel (engineering and monitoring) & 9\,982.00 \\
+    \quad Software licences                      &      0.00 \\
+    \hline
+    \textit{Subtotal direct costs}               & \textit{9\,982.00} \\
+    \hline
+    \textbf{Indirect costs} & \\
+    \quad Development cluster (Hetzner Cloud) & 1\,113.04 \\
+    \quad Local workstation amortisation                         &     45.83 \\
+    \quad Energy consumption (local workstation)                 &     18.00 \\
+    \hline
+    \textit{Subtotal indirect costs}             & \textit{1\,176.87} \\
+    \hline
+    \textbf{TOTAL PROJECT BUDGET}                & \textbf{11\,158.87} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Summing both categories yields the overall project cost:
+\begin{equation*}
+  C_{\text{total}} = C_{\text{direct}} + C_{\text{indirect}}
+  = 9\,982.00 + 1\,176.87 = 11\,158.87~\text{\euro}.
+\end{equation*}
+
+\end{document}
